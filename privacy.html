@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Datenschutz · Hermes Google Workspace</title>
+  <style>
+    :root{color-scheme:light dark}body{font:1rem/1.65 system-ui,sans-serif;max-width:48rem;margin:auto;padding:2rem 1rem}a{text-underline-offset:.18em}header,footer{padding-block:.75rem;border-block-end:1px solid GrayText}h1,h2{line-height:1.2}footer{margin-top:2rem;border-block-start:1px solid GrayText;border-block-end:0}
+  </style>
+</head>
+<body>
+  <header><nav aria-label="Hauptnavigation"><a href="index.html">Startseite</a> · <a href="privacy.html" aria-current="page">Datenschutz</a></nav></header>
+  <main>
+    <h1>Datenschutz</h1>
+    <p>Diese Seite unterscheidet den Besuch der öffentlichen Informationsseiten von der Nutzung der privaten Integration <strong>Hermes Google Workspace</strong>.</p>
+    <h2>Besuch der Informationsseiten</h2>
+    <p>Diese Seiten werden über GitHub Pages bereitgestellt. Sie enthalten keine Formulare, Skripte oder Analysewerkzeuge, setzen selbst keine Cookies und laden keine externen Ressourcen. Sie nehmen weder Google-Anmeldedaten noch Google-Kontoinhalte entgegen. GitHub protokolliert nach eigener Dokumentation beim Besuch von GitHub Pages die IP-Adresse für Sicherheitszwecke. Die Pages-Dokumentation nennt dafür keine konkrete Aufbewahrungsfrist. Näheres: <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">Datenerhebung bei GitHub Pages</a> und <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub-Datenschutzerklärung</a>.</p>
+    <h2>Google-Daten in der privaten Integration</h2>
+    <p>Der Kontoinhaber erteilt die Berechtigungen über die Google-Zustimmungsseite. Bei einer Aufgabe ruft die private Hermes-Installation über ihren lokalen Google-Workspace-Client die zuständige Google-API auf. Je nach Aufgabe und Berechtigung betrifft das Gmail-Nachrichten und zugehörige Metadaten oder Anhänge, Kalender und Termine, Kontaktinformationen, Drive-Dateien und Dateimetadaten sowie Inhalte aus Docs und Sheets. Die Integration verwendet diese Daten, um die jeweilige Aufgabe in Hermes auszuführen und das Ergebnis bereitzustellen. Bei angeforderten Änderungen gehen die dafür nötigen Daten zurück an den jeweiligen Google-Dienst.</p>
+    <p>Die lokale Integration verwendet Ortie zur Autorisierung und die Google-Workspace-CLI für den API-Zugriff. Ergebnisse gelangen als Werkzeugausgaben an Hermes. Die öffentliche Informationsseite ist nicht an diesem Datenweg beteiligt.</p>
+    <ul>
+      <li><strong>OpenAI (Codex):</strong> Für die reguläre Verarbeitung ist das Modell <code>gpt-6.2-sol</code> über OpenAI Codex eingestellt, ohne konfigurierten Ersatzanbieter für das Hauptmodell. Ergebnisse und daraus abgeleitete Inhalte können bei der Antworterstellung und der Verdichtung des Sitzungsverlaufs an OpenAI übermittelt werden. Auch die konfigurierte Bildverarbeitung läuft über OpenAI, wenn ihr Bilder übergeben werden. Siehe <a href="https://openai.com/policies/privacy-policy/">OpenAI-Datenschutzerklärung</a>.</li>
+      <li><strong>OpenRouter:</strong> Dieser Dienst ist für zwei Hilfsfunktionen konfiguriert: automatische Sitzungstitel und die Bewertung von Befehlen, die eine Freigabe erfordern. Dafür erhält er einen Ausschnitt aus dem Sitzungsbeginn beziehungsweise den zu prüfenden Befehl und den Prüfgrund. Google-Daten können darüber nur mitgehen, soweit sie in den jeweiligen Eingaben stehen; reguläre Google-Werkzeugausgaben werden über diese Hilfsfunktionen nicht als solche gesendet. Siehe <a href="https://openrouter.ai/privacy">OpenRouter-Datenschutzerklärung</a>.</li>
+      <li><strong>Nachrichten und Empfänger:</strong> Telegram verarbeitet Antworten und Anhänge, die Hermes in einen Telegram-Chat zustellt, einschließlich darin enthaltener Google-Daten. Push, Webhook und Home Assistant sind weitere eingerichtete Wege; sie erhalten nicht automatisch Google-Abrufe. Eine Übermittlung hängt davon ab, ob der betreffende Vorgang einen Weg nutzt und der dort gesendete Inhalt Google-Daten enthält. Bei einem beauftragten Gmail-Versand gehen die vorgesehenen Daten über Google an die angegebenen Empfänger. Siehe <a href="https://telegram.org/privacy">Telegram-Datenschutzerklärung</a>.</li>
+    </ul>
+    <h2>Speicherung und Aufbewahrung</h2>
+    <ul>
+      <li><strong>OAuth-Zugang:</strong> Die Installation speichert die Anmeldedaten für die Token-Erneuerung lokal verschlüsselt und getrennt je Kontoverbindung, ohne konfigurierte automatische Löschfrist. Ein API-Aufruf verwendet einen kurzlebigen Zugriffstoken. Das Ablaufdatum eines Tokens löscht den lokalen Zugangsspeicher nicht.</li>
+      <li><strong>Lokale Sitzungen:</strong> Werkzeugausgaben und Antworten können im lokalen Hermes-Sitzungsverlauf gespeichert werden. Die automatische altersbasierte Löschung ist nicht aktiviert. Die voreingestellten 90 Tage sind eine Schwelle für die gezielte altersbasierte Bereinigung beendeter Sitzungen, keine wirksame automatische Löschfrist. Ein Sitzungswechsel oder eine Archivierung löscht den Verlauf nicht.</li>
+      <li><strong>Weitere Kopien:</strong> Für gesonderte Ausgaben, Exporte und Sicherungen ist keine gemeinsame Löschfrist festgelegt. Für die verwendeten Anbieter- und Kontorouten gibt es keine bestätigte einheitliche Speicherfrist oder Zusage, dass Anbieter keine Kopien speichern. Aufbewahrung und Löschung dort richten sich getrennt nach dem jeweiligen Dienst und den Kontoeinstellungen.</li>
+    </ul>
+    <h2>Zugriff entziehen und Kopien entfernen</h2>
+    <ol>
+      <li>Öffnen Sie im betroffenen Konto die <a href="https://myaccount.google.com/connections">Google-Kontoverbindungen</a>. Wählen Sie unter den Apps mit Zugriff auf das Google-Konto <strong>Hermes Google Workspace</strong> und entfernen Sie den Zugriff. Bei mehreren verbundenen Konten wiederholen Sie dies für jedes betroffene Konto.</li>
+      <li>Für die lokale Löschung wenden Sie sich über den <a href="#kontakt">Betreiberkontakt</a> an den Betreiber. Nennen Sie die betroffene Kontoverbindung und, soweit bekannt, die Sitzung oder den ungefähren Zeitraum. Senden Sie keine Passwörter, Zugriffstoken oder Kopien der Inhalte. Nach dem Widerruf kann der Betreiber den verschlüsselten Zugangsspeicher der betroffenen Verbindung separat entfernen. Lokale Sitzungen können über die Hermes-Sitzungsverwaltung einzeln gelöscht werden; Exporte und Sicherungen sind getrennt zu behandeln.</li>
+      <li>Bereits zugestellte Telegram-Nachrichten müssen im jeweiligen Chat mit den dort verfügbaren Löschoptionen entfernt werden. Für andere Nachrichtenwege, Anbieter und Empfängerkopien gelten deren eigene Löschwege; bereits weitergeleitete oder heruntergeladene Kopien sind davon nicht automatisch erfasst. Der Google-Widerruf stoppt den Zugriff über die entfernte Berechtigung, löscht aber weder vorhandene Kopien noch die Originale im Google-Konto.</li>
+    </ol>
+    <h2 id="kontakt">Kontakt zum Betreiber</h2>
+    <p>Für Datenschutzfragen und Löschanfragen schreiben Sie an die Support-E-Mail-Adresse, die Google im Zustimmungsdialog für „Hermes Google Workspace“ anzeigt. Falls der Dialog nicht angezeigt wird, nutzen Sie Ihren bereits bestehenden direkten Kontakt zum Betreiber.</p>
+    <h2>Googles Limited-Use-Anforderungen</h2>
+    <p>Für den Umgang mit Daten aus Google-APIs gelten die <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a> und, soweit anwendbar, die <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy#limited_use_of_user_data">Limited-Use-Anforderungen für Google Workspace</a>. Diese beschränken die Verwendung auf zulässige, für Nutzer erkennbare Funktionen und erlauben Weitergaben nur unter den dort genannten Voraussetzungen. Verkauf, Nutzung für Werbung und Verwendung zum Training oder zur Verbesserung allgemeiner KI-Modelle sind keine zulässigen Verwendungen. Die Regeln gelten auch für aus Google-Daten abgeleitete Informationen.</p>
+  </main>
+  <footer>Hermes Google Workspace · Datenschutz</footer>
+</body>
+</html>
